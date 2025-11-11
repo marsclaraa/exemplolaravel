@@ -18,8 +18,8 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'name' => 'Test User 1',
+            'email' => 'test1@example.com',
             'password' => Hash::make('123456')
         ]);
 
@@ -35,9 +35,30 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('123456')
         ]);
 
-          $this->call([
-        ProdutoSeeder::class,
-    ]);
+         Produto::create([
+            'nome' => 'Macarrão',
+            'descricao'=>'OIie',
+            'preco'=>14.4,
+            'quantidade_minima'=>1,
+            'quantidade' => 45
+        ]);
+
+         Produto::create([
+            'nome' => 'Feijão',
+            'descricao'=>'OIie',
+            'preco'=>10.4,
+            'quantidade_minima'=>1,
+            'quantidade' => 4
+        ]);
+
+         Produto::create([
+            'nome' => 'Arroz',
+            'descricao'=>'OIie',
+            'preco'=>12.5,
+            'quantidade_minima'=>1,
+            'quantidade' => 30
+        ]);
+    
     }
 
 }

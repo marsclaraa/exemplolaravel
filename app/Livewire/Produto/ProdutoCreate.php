@@ -13,15 +13,20 @@ class ProdutoCreate extends Component
 
     protected $rules = [
         'nome' => 'required|max:100',
-        'valor' => 'required|decimal:10,2',
-        'quantidade'=> 'required|integer'
+        'descricao' => 'required',
+        'preco' => 'required|decimal:10,2',
+        'quantidade'=> 'required|integer',
+        'quantidade_minima'=> 'required|integer'
+
     ];
 
     protected $messages = [
         'nome.required' => 'Preencher nome',
-        'valor.required' => 'Preencher valor',
+        'preco.required' => 'Preencher valor',
+        'preco.decimal' => 'O preco deve ser um decimal',
         'quantidade.required' => 'Preencher quantidade',
-        'valor.decimal' => 'O valor deve ser um decimal',
+        'quantidade_minima.required' => 'Preencher quantidade',
+        'quantidade_minima.integer' => 'A quantidade deve ser um número inteiro',
         'quantidade.integer' => 'A quantidade deve ser um número inteiro',
         'nome.max' => 'O nome não pode passar de 100 caracters',
     ];

@@ -11,11 +11,17 @@ class Login extends Component
     public $email;
     public $password;
 
+    public $rules = [
+        'email' => 'required|email',
+        'password'=> 'required'
+ 
+    ];
+
     public function login()
     { 
         $this->validate();
         if (Auth::attempt(
-            ['email' => $this->$email, 'password' => $this->$password])){
+            ['email' => $this->email, 'password' => $this->password])){
         session()->regenerate();
         return redirect()->route('dashboard');
     }
@@ -25,6 +31,7 @@ class Login extends Component
 
     public function render()
     {
+        Auth::logout();
         return view('livewire.auth.login');
     }
 }

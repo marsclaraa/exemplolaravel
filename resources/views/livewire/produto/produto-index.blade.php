@@ -10,8 +10,10 @@
                         <tr>
                             <th>ID</th>
                             <th>Nome</th>
+                            <th>Descricao</th>
                             <th>Quantidade</th>
-                            <th>Valor</th>
+                            <th>Quantidade Mínima</th>
+                            <th>Preço</th>
                             <th>Ações</th>
                         </tr>
                     </thead>
@@ -20,10 +22,13 @@
                             <tr>
                                 <td>{{ $p->id }}</td>
                                 <td>{{ $p->nome }}</td>
+                                <td>{{ $p->descricao }}</td>
                                 <td>{{ $p->quantidade }}</td>
-                                <td>{{ $p->valor }}</td>
+                                <td>{{ $p->quantidade_minima }}</td>
+                                <td>{{ $p->preco }}</td>
+                            
                                 <td>
-                                 <a href="{{ route('produto.edit', $p->id) }}" class="btn btn-sm btn-info">Editar</a>
+                                 <a href="{{ route('produto.edit', $p->produtoId) }}" wire:click class="btn btn-sm btn-info">Editar</a>
                                     <button wire:click='delete({{ $p->id }})'
                                         class="btn btn-sm btn-danger">Excluir</button>
                                 </td>

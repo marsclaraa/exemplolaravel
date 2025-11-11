@@ -10,7 +10,15 @@ class Produto extends Model
     use HasFactory;
 
     protected $fillable = [
-        'nome', 'quantidade', 'valor',
+        'nome',
+        'descricao',
+        'preco',
+        'quantidade',
+        'quantidade_minima'
     ];
+
+    public function movimentacoes(){
+        return $this->hasMany(Movimentacao::class, 'produto_id');
+    }
 
 }
